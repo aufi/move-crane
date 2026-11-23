@@ -1,14 +1,20 @@
 # Fullsend v0.57.0 plan for migtools/crane with Vertex AI
 
-Updated November 20, 2026.
+Updated November 23, 2026.
 
 ## Status and scope
 
-The target repository is `migtools/crane`. The current AI backend is Google
-Vertex AI with Claude Sonnet 5.5, model ID `claude-sonnet-5-5`, in `global`.
-GitHub Actions authenticates through the central ITPC Workload Identity
-Federation provider. The selected Fullsend release is `v0.57.0`, published
-November 20, with the matching `fullsend-ai/agents` release.
+Fullsend v0.57.0 is deployed on `migtools/crane` `main` through
+[PR #1155](https://github.com/migtools/crane/pull/1155), merged November 23,
+2026, as `bc4cf4f33e79fd86c20fab1e297e21ad6798c344`. See the
+[deployment record](FULLSEND_CRANE_DEPLOYMENT_2026-11-23.md) for the deployed
+configuration and remaining agent validation.
+
+The backend is Google Vertex AI in `global`, authenticated through GitHub
+Actions OIDC and the central ITPC WIF provider. The deployed configuration
+inherits upstream Opus, Sonnet, and Haiku selection instead of forcing every
+agent onto Sonnet 5.5. Triage auto-code is off, review approvals are temporarily
+withheld pending team trust, and prioritize is request-only.
 
 This replaces the earlier v0.54.0 EnMaaS/DeepSeek plan for
 `aufi/crane-fullsend-pilot`. The filename is retained for existing links.
@@ -19,22 +25,23 @@ new repository, runtime, or model.
 
 ## Verified state
 
-Public workflow files and repository variables were read on November 20.
+Repository variables were inspected during preparation. The merged deployment
+and default-branch configuration were confirmed on November 23.
 
 | Item | Current state or selected target |
 | --- | --- |
 | Repository | `migtools/crane` |
-| Fullsend and fleet agents target | `v0.57.0` |
-| Runtime target | `claude`, the stable Claude Code runtime, for all six agents |
-| Inference backend and model | Google Vertex AI, `claude-sonnet-5-5` |
+| Fullsend and fleet agents | Deployed `v0.57.0` |
+| Runtime | `claude`, the stable Claude Code runtime, for all six agents |
+| Inference backend and models | Google Vertex AI with upstream model selection, including Opus 5.5, Sonnet 4.6, and Haiku 4.5 |
 | GCP project | `mta-ops-fs-agents`, project number `500881529329` |
 | Inference location | `global` |
 | WIF provider | `projects/21066242673/locations/global/workloadIdentityPools/itpc-identity-pool/providers/github-com` |
 | Runtime IAM | Repo-scoped `roles/aiplatform.user` for `attribute.repository/migtools/crane`, verified November 19 |
-| Live inference | GitHub Actions WIF exchange and Sonnet 5.5 request passed November 19 |
+| Live inference | GitHub Actions WIF exchange and Sonnet 5.5 passed November 19; Opus 5.5, Sonnet 4.6, and Haiku 4.5 passed November 20 |
 | GitHub token mint | `https://mint.fullsend.sh`, already set as `FULLSEND_MINT_URL` |
 | Selected agents | triage, review, code, fix, retro, prioritize |
-| Fullsend installation | No `.fullsend` directory or Fullsend shim in the current default-branch workflow listing |
+| Fullsend installation | Configuration, event shim, and manual prioritize workflow merged into upstream `main` through #1155 |
 | GitHub Apps | Access for all five Apps still needs confirmation |
 | OpenShell | `0.1.4`, pinned by Fullsend v0.57.0 |
 
@@ -44,10 +51,17 @@ See the [WIF validation record](FULLSEND_WIF_ALLOWLIST_MR.md#live-wif-validation
 Fullsend runtime execution, delegated model selection, and long-running
 credential refresh remain to be verified.
 
-The existing `VERTEX_PROJECT_ID` and `VERTEX_WIF_PROVIDER` variables configure
-only the manual smoke-test workflow. Fullsend's own inference secrets have
-not been verified. Its region, mint, App-set, and per-repo marker variables
-already exist, but they do not activate agents without the scaffold.
+The deployed Fullsend workflows and standalone smoke test share
+`VERTEX_PROJECT_ID` and `VERTEX_WIF_PROVIDER`. Fullsend passes those variable
+values through its reusable workflow's `FULLSEND_GCP_*` secret interface;
+same-named repository secrets are not the source of these identifiers.
+
+## Historical planning outline
+
+The sections below preserve the pre-deployment proposal. Its Sonnet-only
+model overrides, secret-based identifier setup, and installation steps are
+superseded by the merged configuration and
+[November 23 deployment record](FULLSEND_CRANE_DEPLOYMENT_2026-11-23.md).
 
 ## Release changes that affect this installation
 
