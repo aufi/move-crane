@@ -4,6 +4,33 @@ This directory records Fullsend evaluation, pilot work, validation, and deployme
 
 Dates refer to the documented activity when available. Commit references identify when the records were saved here, which can be later. Planning entries describe decisions and proposed work; deployment and validation entries report the evidence recorded in their source documents.
 
+## 2026-11-24
+
+### Crane v0.57.1 upgrade prepared
+
+- Updated both Fullsend workflow commit pins and all six fleet harness URLs and integrity hashes in the local Crane checkout.
+- Reviewed the new Claude persona-routing support, pi 1.6.0 sandbox images, and the fleet's native Sonnet 5.5 pin. Retained the selected mixed-model pi review.
+- Updated the operating guides and passed v0.57.1 lint and actionlint. Deployment and live validation of the new runtime/model configuration remain pending.
+
+Source: [upgrade changes and deployment steps](FULLSEND_CRANE_UPGRADE_2026-11-24.md).
+
+### Model assignments compared with upstream Fullsend
+
+- Compared upstream's current role-specific Claude, pi, Gemini, and GPT configuration with the pinned Crane installation.
+- Recommended Sonnet parent agents first, followed by pi review with Gemini auxiliary personas and Vertex Opus for correctness, security, and challenger. Upstream's GPT routing requires separate gateway enrollment.
+- Linted a complete candidate against Fullsend v0.57.0. Live model/runtime comparisons remain pending.
+
+Source: [model-role comparison and recommended changes](FULLSEND_CRANE_MODEL_ROLES_COMPARISON_2026-11-24.md).
+
+### Upstream agent runs and token consumption analyzed
+
+- Inventoried all 55 available Fullsend workflow runs in `migtools/crane` and downloaded their exact log archives and all seven agent artifacts.
+- Identified seven completed inference runs with 8,503,630 recorded tokens and USD 11.56235635 in runtime-reported cost. Two reviews account for 74.5% of that cost.
+- Traced avoidable work to large model-generated reviewer prompts, broad specialist dispatch, repeated triage after issue edits, convention discovery, and output-directory and shell-scanner errors.
+- Verified proposed parent model/effort overrides, manual triggers, and a per-file persona removal with Fullsend v0.57.0 lint. Live cost/quality comparisons remain to be run.
+
+Sources: [token analysis and recommendations](FULLSEND_CRANE_TOKEN_ANALYSIS_2026-11-24.md), [complete run inventory and exact-log locations](FULLSEND_CRANE_RUN_INVENTORY_2026-11-24.md).
+
 ## 2026-11-23
 
 ### Fullsend deployed to upstream Crane
