@@ -1,5 +1,20 @@
 # Extending Crane for Migrations from Managed Kubernetes to OCP 4 or 5
 
+## Status
+
+🟢 **Done** · 🟡 **In progress** · ⚪ **Not started**
+
+| Phase | AKS | EKS | VKS |
+| --- | --- | --- | --- |
+| **1. Infrastructure access and preparation** | 🟢 **Done.** Deployable through Jenkins. | 🟢 **Done.** Deployable through Jenkins. | 🟡 **In progress.** Lab setup using VCF 9. |
+| **2. Discovery, API analysis, and compatibility assessment** | 🟢 **Done.** Analysis completed. | 🟢 **Done.** Analysis completed. | 🟡 **In progress.** Analysis partially conducted using Broadcom Hands-on Labs. Will continue on lab env. |
+| **3. Standard Crane E2E tests** | 🟢 **Done.** Crane E2E tests execution completed. | 🟢 **Done.** Crane E2E tests execution completed. | ⚪ Not started |
+| **4. xKS provider-specific test applications** | 🟡 **In progress.**  | 🟡 **In progress.**  | ⚪ Not started |
+| **5. Manifest transformation implementation and fixes** | 🟡 **In progress.** So far SCC UIDs cleanup | ⚪ Not started | ⚪ Not started |
+| **6. PVC data migration updates and fixes** | ⚪ Not started | ⚪ Not started | ⚪ Not started |
+| **7. Automated regressions and support matrix** | ⚪ Not started | ⚪ Not started | ⚪ Not started |
+| **8. User migration guide** | ⚪ Not started | ⚪ Not started | ⚪ Not started |
+
 ## Purpose
 
 This directory supports discovery, experimental validation, and planning of Crane changes needed to migrate workloads from managed Kubernetes services into OpenShift Container Platform (OCP) 4 or 5. Azure Kubernetes Service (AKS) is the first source platform, followed by Amazon Elastic Kubernetes Service (EKS) and selected VMware Tanzu workload-cluster profiles. The same process should be reusable for other providers.
