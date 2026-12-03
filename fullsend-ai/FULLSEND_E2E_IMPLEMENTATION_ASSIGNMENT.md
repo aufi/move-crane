@@ -82,6 +82,26 @@ extension, not a prerequisite for this stage.
 
 ## Stage 2: Runner-local minikube and Fullsend validation feedback
 
+### Bootstrap smoke workflow
+
+Copy [the smoke workflow](examples/fullsend-minikube-smoke.yml) to
+`.github/workflows/fullsend-minikube-smoke.yml` in `aufi/crane-fullsend-pilot`.
+The pilot already has the local `setup-minikube-clusters` action and its setup
+script. Once the workflow is on the default branch, dispatch it from Actions.
+It uses `ubuntu-24.04` to match the pilot's Fullsend runner. It provisions `src`
+and `tgt` once, checks both APIs and the `dev` identities, and deletes the
+profiles even if a check fails. The setup action also checks connectivity from
+a source pod to the target API. This smoke test skips OLM; enable it when a
+selected test requires it. No model credentials are needed for this first run.
+
+After the smoke run, put the focused test and Fullsend validation in the same
+job as cluster setup, or use a trusted Fullsend pre-script to prepare the
+clusters within the Fullsend job. The pilot's `fullsend.yaml` delegates dispatch
+to a reusable workflow, so its `dispatch` job cannot take additional `steps`.
+Use the cluster setup action and the test command separately so validation
+retries can reuse the same clusters. The combined `run-crane-e2e-tier` action
+provisions clusters on each invocation.
+
 ### Execution model
 
 ```text

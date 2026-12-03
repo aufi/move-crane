@@ -12,6 +12,14 @@ This directory records Fullsend evaluation, pilot work, validation, and deployme
 
 Dates refer to the documented activity when available. Commit references identify when the records were saved here, which can be later. Planning entries describe decisions and proposed work; deployment and validation entries report the evidence recorded in their source documents.
 
+### 2026-12-03
+
+- Documented how to give the Fullsend coder access to disposable minikube clusters in `migtools/crane`. In the pilot, a [live run](https://github.com/aufi/crane-fullsend-pilot/actions/runs/47148244392) built Crane inside the sandbox and passed the focused group/kind export test. See the [upstream implementation guide](FULLSEND_MINIKUBE_E2E_UPSTREAM_GUIDE.md).
+
+### 2026-12-02
+
+- Planned a dedicated OpenShift test cluster with an ARC runner scale set for the Crane pilot. Identified Fullsend's remote OpenShell mode as a way to try ARC without running Podman and systemd inside the runner pod. See the [OpenShift and ARC pilot plan](FULLSEND_OPENSHIFT_ARC_PILOT.md).
+
 ### 2026-11-24
 
 #### OpenAI inference gateway investigated
