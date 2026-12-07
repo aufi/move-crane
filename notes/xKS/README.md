@@ -60,6 +60,7 @@ The solution must remain CLI-only and file-based:
 | [TRANSFER_PVC_VALIDATION.md](TRANSFER_PVC_VALIDATION.md) | Network, security, and storage validation matrix for `transfer-pvc` |
 | [AKS.md](AKS.md) | AKS dependency decisions, migration increments, validation backlog, and Crane work packages |
 | [AKS_DISCOVERY.md](AKS_DISCOVERY.md) | Read-only AKS and Azure evidence collection before migration validation |
+| [AKS/](AKS/) | Test workload proposals and coverage analysis for AKS-to-OpenShift migration |
 | [EKS.md](EKS.md) | Follow-up validation and implementation plan for EKS |
 | [EKS_DISCOVERY.md](EKS_DISCOVERY.md) | Live EKS API, node, networking, and storage inventory from 2026-11-18 |
 | [Provider and community sample applications for AKS and EKS](AKS_EKS_PROVIDER_AND_COMMUNITY_SAMPLE_APPLICATIONS.md) | Deployment instructions, provider-specific dependencies, and changes needed for OpenShift |
