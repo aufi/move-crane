@@ -35,6 +35,8 @@ Under **Expected OpenShift changes**, record the object and field, source behavi
 
 ## Workload notes and prompts
 
+- [AKS Cilium provisioning for the test lab](AKS_CILIUM_PROVISIONING.md)
+- [AKS profile coverage gaps in ocpctl](AKS_PROFILE_COVERAGE_GAPS.md)
 - [Coverage gaps for AKS-to-OpenShift migration](AKS_TO_OPENSHIFT_WORKLOAD_COVERAGE.md)
 - [Additional AKS test applications](AKS_ADDITIONAL_TEST_APPLICATIONS.md)
 - [Cilium orders implementation prompt](PROMPT_AKS_CILIUM_ORDERS.md)
