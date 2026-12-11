@@ -163,6 +163,49 @@ plugins/      built crane plugin binary          (generated)
 | 23 | `scripts/23-apply-shipwright-target.sh` | Apply the converted Build to the target, run a BuildRun, verify the pushed image |
 | — | *Downstream binary (mta-ops)* | |
 | 30 | `scripts/30-check-downstream-binary.sh` | Assert the downstream binary contract: command surface, embedded plugins (Kubernetes/OpenShift/BuildConfigToBuilds), non-quay.io transfer image (`CRANE_BIN=<bin>`) |
+| 31 | `scripts/31-test-stunnel-pvc-name.sh` | Check the stunnel naming regression (MTA-8259) with Crane v0.11.0/v0.11.1 or mta-ops |
+
+## Stunnel naming regression (MTA-8259)
+
+[MTA-8259](https://redhat.atlassian.net/browse/MTA-8259) reports that a direct
+transfer to `persistence-rotation-test-2-urdmjod-nyi-server-0` fails on v0.11.0.
+The truncated server ConfigMap name ends in `-`, so Kubernetes rejects
+`metadata.name` before rsync starts. Crane v0.11.1 includes the fix in
+[PR #1148](https://github.com/migtools/crane/pull/1148).
+
+Run on a Minikube profile with a working `nginx` IngressClass, TLS passthrough
+(`--enable-ssl-passthrough` on the ingress-nginx controller), and a `standard`
+StorageClass. The transfer pods must be able to resolve and reach the ingress
+on port 443. The script defaults to `<minikube-ip>.nip.io`; set `SUBDOMAIN` if
+your ingress uses a different DNS suffix. The script uses Bash, kubectl, jq,
+and GNU coreutils.
+
+```bash
+bash test-day-august2026/scripts/31-test-stunnel-pvc-name.sh \
+  /path/to/v0.11.0/crane_linux_amd64 /path/to/v0.11.1/crane_linux_amd64
+```
+
+The test uses one cluster with separate temporary namespaces. It checks that
+v0.11.0 rejects the exact ConfigMap name from the report, then runs two transfers
+with v0.11.1: one to the reported long name and one from that name to a short
+name to cover the client TLS Secret. Both fixed cases must report rsync exit
+code `0` and return the seeded marker from the destination PVC. The script
+deletes its namespaces and prints the directory containing the logs and reports.
+All three checks passed on Minikube Kubernetes v1.35.1 with the published Linux
+amd64 release binaries.
+
+To run both transfer cases against a downstream build:
+
+```bash
+bash test-day-august2026/scripts/31-test-stunnel-pvc-name.sh \
+  --mta-ops /path/to/mta-ops_linux_amd64
+```
+
+Both passed with mta-ops 8.3.5 (`e73a50e`) on Minikube Kubernetes v1.35.1.
+The test uses `quay.io/konveyor/rsync-transfer:latest` for both ends unless
+`TRANSFER_IMAGE` is set.
+See the [test report](scripts/31-test-stunnel-pvc-name-report.md) for the
+results for each build and the paths to the logs.
 
 ## Findings
 
