@@ -12,6 +12,18 @@ This directory records Fullsend evaluation, pilot work, validation, and deployme
 
 Dates refer to the documented activity when available. Commit references identify when the records were saved here, which can be later. Planning entries describe decisions and proposed work; deployment and validation entries report the evidence recorded in their source documents.
 
+### 2026-12-15
+
+#### Crane v0.59.0 upgrade prepared
+
+- Updated both workflow commit pins and all six fleet harness URLs and SHA-256 hashes from v0.57.1 to v0.59.0 in the local Crane checkout. Kept the existing model assignments.
+- Added Fullsend's automatic fork PR review workflow for authors with triage permission or higher. GitHub may require approval of the fork workflow run. `/fs-review` remains available, and retro still runs only on request.
+- Expanded `tracker.github.allowed_targets` from `migtools/crane` to the entire `migtools` organization. The GitHub App still needs access and permission to create issues in each destination repository.
+- Updated the Crane guides, including the `contents: write` permission update an organization administrator must accept for the review App to resolve threads.
+- Fullsend v0.59.0 lint resolved all six harnesses with upstream warnings and no errors. `actionlint` and `git diff --check` passed. The Crane changes remain uncommitted; deployment and live validation are pending.
+
+Sources: [Fullsend v0.58.0 release](https://github.com/fullsend-ai/fullsend/releases/tag/v0.58.0), [Fullsend v0.59.0 release](https://github.com/fullsend-ai/fullsend/releases/tag/v0.59.0), and [Fleet v0.59.0 release](https://github.com/fullsend-ai/agents/releases/tag/v0.59.0).
+
 ### 2026-12-03
 
 - Documented how to give the Fullsend coder access to disposable minikube clusters in `migtools/crane`. In the pilot, a [live run](https://github.com/aufi/crane-fullsend-pilot/actions/runs/47148244392) built Crane inside the sandbox and passed the focused group/kind export test. See the [upstream implementation guide](FULLSEND_MINIKUBE_E2E_UPSTREAM_GUIDE.md).
