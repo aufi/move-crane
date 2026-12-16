@@ -1,0 +1,9 @@
+# Local repository clones
+/crane/
+/crane-lib/
+/pvc-transfer/
+/rsync-transfer/
+
+# Build artifacts and local runtime files
+/audit/
+/kopia.json
